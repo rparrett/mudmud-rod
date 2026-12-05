@@ -52,7 +52,7 @@ The current defaults are:
 | `mquaffthresh` | `100` | Quaff when this much mana is missing |
 | `attack` | `"strike"` | Secondary attack command |
 | `scankw` | unset | Keyword reported by scan automation |
-| `autoloot` | `true` | Auto-loot configured search and dig items |
+| `autoloot` | `true` | Auto-loot configured search, dig, and corpse items |
 | `eqstrip` | `true` | Strip equipment before it breaks |
 | `eqstripthresh` | `4` | Strip equipment below this estimated AC |
 | `eqsurveyhits` | `3` | Equipment damage hits before requesting a survey |
@@ -87,10 +87,9 @@ set notifytells on
 set notifyyells on
 ```
 
-The `autoloot` setting can be toggled with `set autoloot on` and `set autoloot off`. Its item mapping
-is separate configuration and must be managed in profile Lua. `rod.auto_loot` keys are exact
-revealed item names. Values name entries in `rod.containers`; use an empty string to get an item
-without putting it into a container:
+The `autoloot` setting can be toggled with `set autoloot on` and `set autoloot off`. Configure
+`rod.auto_loot` in profile Lua using the exact item names shown in search, dig, and corpse output.
+Values name entries in `rod.containers`. Use an empty string to keep the item in your inventory:
 
 ```lua
 rod.auto_loot = {
@@ -100,6 +99,8 @@ rod.auto_loot = {
 ```
 
 Add an exact entry to `rod.item_keywords` when the item's final word is not a sufficient keyword.
+When a corpse's contents are displayed, such as with `look in corpse`, mudmud-rod loots every
+displayed copy of each configured item at the next prompt.
 
 ### Equipment condition tracking
 

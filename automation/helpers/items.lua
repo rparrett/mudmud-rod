@@ -8,6 +8,33 @@ function rod.get_item_keyword(item)
     return keyword
 end
 
+function rod._auto_loot_item(item, quantity, source)
+    if not rod.settings.autoloot then
+        return
+    end
+
+    local container = rod.auto_loot[item]
+    if container == nil then
+        return
+    end
+    if type(container) ~= "string" then
+        error("autoloot container definition for " .. item .. " must be a string")
+    end
+
+    local keyword = rod.get_item_keyword(item)
+    local get_command = "get " .. keyword
+    if source then
+        get_command = get_command .. " " .. source
+    end
+
+    for _ = 1, quantity do
+        send(get_command)
+        if container ~= "" then
+            send("put " .. keyword .. " " .. rod.get_container_keyword(container))
+        end
+    end
+end
+
 local function item_count(items, item_name)
     if type(item_name) ~= "string" or item_name == "" then
         error("item name must be a non-empty string", 3)

@@ -1,4 +1,4 @@
-local container = string.trim(matches.container or "")
+local container = matches.corpse == "corpse" and "corpse" or string.trim(matches.container or "")
 if container == "" then
     return
 end

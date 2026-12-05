@@ -1,9 +1,9 @@
 (
-    name: Some("Begin carried container snapshot"),
+    name: Some("Begin container snapshot"),
     kind: Line((
         source: ServerLine,
         kind: Regex,
-        pattern: "^You take a closer look at (?<container>.+) in inventory\\.\\.\\.$",
+        pattern: "^(?:You take a closer look at (?<container>.+) in inventory\\.\\.\\.|The (?<corpse>corpse) of .+ holds:)\\s*$",
         case_insensitive: false,
         pass_through: false,
     )),

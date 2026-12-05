@@ -1,5 +1,5 @@
 (
-    name: Some("Track carried container item"),
+    name: Some("Track container item"),
     kind: Line((
         source: ServerLine,
         kind: Regex,

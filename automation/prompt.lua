@@ -50,6 +50,12 @@ if rod._container_tracking then
         container = container,
         items = items,
     })
+
+    if container == "corpse" then
+        for item, quantity in pairs(items) do
+            rod._auto_loot_item(item, quantity, container)
+        end
+    end
 end
 
 if rod._inventory_tracking then
