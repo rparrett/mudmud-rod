@@ -187,9 +187,13 @@ end
 ---`timeout` limits how long one individual cast attempt may wait for a
 ---recognized response; it resets after every retry. `max_retries` defaults to
 ---five, in addition to the initial attempt.
+---On terminal failure, exhausted retries, or timeout, `on_failure` receives
+---the diagnostic that would otherwise be raised. The callback must stop the
+---sequence with `seq.stop()` or replace it with `seq.start()`; otherwise the
+---retry block can start another attempt when the callback returns.
 ---@param path MudmudSequencePath
 ---@param spell string
----@param options? { target?: string, command?: string, timeout?: number, max_retries?: integer }
+---@param options? { target?: string, command?: string, timeout?: number, max_retries?: integer, on_failure?: fun(reason: string) }
 function rod.cast(path, spell, options)
     options = options or {}
 
@@ -219,7 +223,17 @@ function rod.cast(path, spell, options)
     end
 
     local completion_patterns = rod.spell_completion_patterns(spell_name, target)
+    local on_failure = options.on_failure
     local retry_count = 0
+
+    local function fail(reason)
+        if on_failure then
+            on_failure(reason)
+            return
+        end
+
+        error(reason, 2)
+    end
 
     path:run(function()
         retry_count = 0
@@ -241,7 +255,7 @@ function rod.cast(path, spell, options)
 
             local function retry_cast(match)
                 if retry_count >= max_retries then
-                    error(
+                    fail(
                         "cast '"
                             .. spell_name
                             .. "' exhausted "
@@ -249,6 +263,7 @@ function rod.cast(path, spell, options)
                             .. " retries: "
                             .. match.line
                     )
+                    return
                 end
 
                 retry_count = retry_count + 1
@@ -256,7 +271,7 @@ function rod.cast(path, spell, options)
             end
 
             local function terminal_failure(match)
-                error("cast '" .. spell_name .. "' failed: " .. match.line)
+                fail("cast '" .. spell_name .. "' failed: " .. match.line)
             end
 
             for _, regex in ipairs(completion_patterns) do
@@ -288,7 +303,7 @@ function rod.cast(path, spell, options)
             end
 
             first:after(timeout, function()
-                error("cast '" .. spell_name .. "' timed out after " .. timeout .. " seconds")
+                fail("cast '" .. spell_name .. "' timed out after " .. timeout .. " seconds")
             end)
         end)
     end)
