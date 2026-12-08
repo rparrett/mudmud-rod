@@ -1,0 +1,14 @@
+(
+    name: Some("Eat when hungry"),
+    kind: Line((
+        source: ServerLine,
+        kind: Plaintext,
+        patterns: [
+            "You are hungry.",
+            "You are STARVING!",
+            "You are a mite peckish.",
+        ],
+        case_insensitive: false,
+        pass_through: false,
+    )),
+)

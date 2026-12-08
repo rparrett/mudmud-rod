@@ -45,6 +45,8 @@ if rod.settings.equaffkw == nil then rod.settings.equaffkw = "" end
 if rod.settings.equaffthresh == nil then rod.settings.equaffthresh = 9999 end
 if rod.settings.quaffsperdrink == nil then rod.settings.quaffsperdrink = 8 end
 if rod.settings.springkw == nil then rod.settings.springkw = "mystical" end
+if rod.settings.foodkw == nil then rod.settings.foodkw = "" end
+if rod.settings.drinkkw == nil then rod.settings.drinkkw = "" end
 if rod.settings.mquaff == nil then rod.settings.mquaff = true end
 if rod.settings.mquaffkw == nil then rod.settings.mquaffkw = "blue" end
 if rod.settings.mquaffthresh == nil then rod.settings.mquaffthresh = 100 end

@@ -47,6 +47,8 @@ The current defaults are:
 | `quaffthresh` | `20` | Quaff when this much HP is missing |
 | `quaffsperdrink` | `8` | Quaffs between drinks from a spring |
 | `springkw` | `"mystical"` | Drinking spring keyword |
+| `foodkw` | unset | Food to eat when hungry |
+| `drinkkw` | unset | Drink container to use when thirsty |
 | `mquaff` | `true` | Auto-quaff mana potions |
 | `mquaffkw` | `"blue"` | Mana potion keyword |
 | `mquaffthresh` | `100` | Quaff when this much mana is missing |
@@ -76,6 +78,13 @@ rod.settings.quaffthresh = 50
 rod.settings.attack = "circle"
 rod.settings.scankw = "dragon"
 ```
+
+Set `foodkw` and `drinkkw` to enable automatic eating and drinking. Both items
+are taken from `rod.containers.main`. After drinking, the pack refills the drink
+container if it sees a known water source in the room, then puts it back in `main`.
+For example, use `set foodkw rabbit` and `set drinkkw waterskin` with items that
+match those keywords. Use `set foodkw unset` or `set drinkkw unset` to turn either
+trigger off.
 
 Chat notifications are delivered by posting plain text to an
 [ntfy.sh](https://ntfy.sh/) topic URL. Configure the topic before enabling either notification

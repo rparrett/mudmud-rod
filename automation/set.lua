@@ -9,6 +9,8 @@ local definitions = {
     { name = "equaffthresh", kind = "number", usage = "<number>", description = "Emergency quaff when this much HP is missing", minimum = 0 },
     { name = "quaffsperdrink", kind = "number", usage = "<number>", description = "Quaffs between spring drinks", integer = true, minimum = 1 },
     { name = "springkw", kind = "string", usage = "<text|unset>", description = "Keyword for a drinking spring" },
+    { name = "foodkw", kind = "string", usage = "<text|unset>", description = "Food to eat when hungry" },
+    { name = "drinkkw", kind = "string", usage = "<text|unset>", description = "Drink container to use when thirsty" },
     { name = "mquaff", kind = "boolean", usage = "<on|off>", description = "Auto-quaff mana" },
     { name = "mquaffkw", kind = "string", usage = "<text|unset>", description = "Keyword for mana potions" },
     { name = "mquaffthresh", kind = "number", usage = "<number>", description = "Quaff when this much mana is missing" },

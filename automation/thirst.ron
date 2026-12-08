@@ -1,0 +1,14 @@
+(
+    name: Some("Drink when thirsty"),
+    kind: Line((
+        source: ServerLine,
+        kind: Plaintext,
+        patterns: [
+            "You could use a sip of something refreshing.",
+            "You are DYING of THIRST!",
+            "You are thirsty.",
+        ],
+        case_insensitive: false,
+        pass_through: false,
+    )),
+)
