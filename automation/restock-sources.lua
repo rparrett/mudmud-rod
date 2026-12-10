@@ -13,16 +13,17 @@ local defaults = {
         keyword = "donation",
     },
 
-    xygian = { kind = "shop", room = "Xygian's Mystical Objects" },
-    zelah = { kind = "shop", room = "Zelah's Apothecary" },
-    poshir = { kind = "shop", room = "Poshir's Scrolls" },
-    marsel = { kind = "shop", room = "Quills and Parchments" },
-    grillek = { kind = "shop", room = "The Carnivore's Delight" },
-    nimmith = { kind = "shop", room = "The Darkhaven Bakery" },
-    matilda = { kind = "shop", room = "Matilda's Dairy Products" },
-    deren = { kind = "shop", room = "The Young Adventurer's Necessities" },
-    farsel = { kind = "shop", room = "The Darkhaven Courier" },
-    roichlen = { kind = "shop", room = "The Mortar and Pestle" },
+    dh_xygian = { kind = "shop", room = "Xygian's Mystical Objects" },
+    dh_zelah = { kind = "shop", room = "Zelah's Apothecary" },
+    dh_poshir = { kind = "shop", room = "Poshir's Scrolls" },
+    dh_marsel = { kind = "shop", room = "Quills and Parchments" },
+    dh_grillek = { kind = "shop", room = "The Carnivore's Delight" },
+    dh_nimmith = { kind = "shop", room = "The Darkhaven Bakery" },
+    dh_matilda = { kind = "shop", room = "Matilda's Dairy Products" },
+    dh_deren = { kind = "shop", room = "The Young Adventurer's Necessities" },
+    dh_farsel = { kind = "shop", room = "The Darkhaven Courier" },
+    dh_roichlen = { kind = "shop", room = "The Mortar and Pestle" },
+
     caornell = { kind = "shop", room = "The Green Man..." },
 }
 
