@@ -9,6 +9,7 @@ rod.item_keywords = {
     ["a Gnomish crafted metal potion container"] = "metal-container",
     ["a laundry basket"] = "laundry-basket",
     ["an extradimensional portal"] = "extradimensional",
+    ["a dirty sack"] = "dirty-sack",
 
     -- Equipment and discovered items
     ["Lord Kahl's \"ThievesBlade\""] = "blade",

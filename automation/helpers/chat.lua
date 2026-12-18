@@ -12,6 +12,8 @@ local ignored_characters = {
     marsel = true,
     torton = true,
     ceana = true,
+    jack = true,
+    gartock = true,
     -- bots
     cyndl = true,
     aen = true,
