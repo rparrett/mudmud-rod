@@ -5,6 +5,7 @@ rod.buffers.status = screen.buffer("net.robparrett.mudmud-rod.status")
 local function chat_pane(rows)
     local pane = {
         buffer = "net.robparrett.mudmud-rod.chat",
+        timestamps = false,
         wrap = true,
         scroll_x = false,
         scroll_y = true,
@@ -46,6 +47,7 @@ if supports("screen_layout") then
                     first = chat_pane(),
                     second = {
                         buffer = "net.robparrett.mudmud-rod.status",
+                        timestamps = false,
                         wrap = false,
                         scroll_x = false,
                         scroll_y = false,
