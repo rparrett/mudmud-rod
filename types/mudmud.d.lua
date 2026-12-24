@@ -1,6 +1,6 @@
 ---@meta
 
----Mudmud's connection-local Lua API.
+---mudmud's connection-local Lua API.
 
 ---@alias MudmudMsdpValue string|string[]
 
@@ -38,6 +38,62 @@
 ---@field width? integer Exact terminal-cell width; content is truncated and padded as needed.
 ---@field align? MudmudRichTextAlign Alignment within width. Defaults to left.
 
+---Style properties to change. Properties that are omitted keep their current values.
+---@class MudmudStylePatch
+---@field foreground? MudmudAnsiColor Foreground color.
+---@field background? MudmudAnsiColor Background color.
+---@field bold? boolean Render with bold weight.
+---@field dim? boolean Render with reduced intensity.
+---@field italic? boolean Render in italics.
+---@field underline? boolean Underline the text.
+
+---A reference to a capture: its name, or its number in `matches`, where 1 is the whole match.
+---@alias MudmudCapture string|integer
+
+---Edits to the server line that the current trigger matched. Edits from every trigger that
+---matched the line are combined, and the line is displayed once in its final form.
+---
+---Replacement text inherits the style of the first character it replaces, and rich text
+---parts override only the properties they set. Prepended and appended text starts from the
+---terminal's default style. Edit text cannot contain line breaks.
+---
+---`edit` is only usable while a server-text trigger callback runs. Using it anywhere else, or
+---keeping a handle and using it after the callback returns, raises an error.
+---@class MudmudLineEdit
+local MudmudLineEdit = {}
+
+---Hide the line, including its line ending and any other edits. Other triggers still run.
+function MudmudLineEdit:gag() end
+
+---Replace the whole line. The line ending is kept, so an empty value leaves a blank line.
+---@param value MudmudRichTextPart
+function MudmudLineEdit:replace(value) end
+
+---Replace the text of one capture, keeping the rest of the line and its colors. A capture
+---that did not take part in the match, or matched nothing, is left unchanged.
+---@param capture MudmudCapture
+---@param value MudmudRichTextPart
+function MudmudLineEdit:replace_capture(capture, value) end
+
+---Add text before the line.
+---@param value MudmudRichTextPart
+function MudmudLineEdit:prepend(value) end
+
+---Add text after the line, before its line ending.
+---@param value MudmudRichTextPart
+function MudmudLineEdit:append(value) end
+
+---Change the style of one capture's text. When the capture's text was replaced, the style
+---applies to the replacement only if this capture covers all of the replaced text.
+---@param capture MudmudCapture
+---@param patch MudmudStylePatch
+function MudmudLineEdit:style_capture(capture, patch) end
+
+---Change the style of the whole line, including a replacement, but not prepended or appended
+---text.
+---@param patch MudmudStylePatch
+function MudmudLineEdit:style(patch) end
+
 ---@alias MudmudPlatform "ios"|"macos"|"windows"|"linux"|"android"|"unknown"
 ---@alias MudmudCapability "screen_layout"|"audio"|"tts"|"process"
 
@@ -58,7 +114,7 @@ function MudmudPack.asset(pack_id, path) end
 local MudmudAutomation = {}
 
 ---Recompile and reinitialize every active automation in one enabled pack.
----The operation is deferred until the current Lua callback returns. It uses Mudmud's currently
+---The operation is deferred until the current Lua callback returns. It uses mudmud's currently
 ---loaded pack snapshot and does not fetch or reread pack source.
 ---@param pack_id string
 function MudmudAutomation.reload_pack(pack_id) end
@@ -165,7 +221,7 @@ function MudmudHttp.request(options, callback) end
 ---@field args? string[] Literal ordered arguments.
 ---@field cwd? string Absolute working directory.
 ---@field env? table<string, string> Environment additions or replacements.
----@field inherit_env? boolean Inherit Mudmud's environment before applying env. Defaults to true.
+---@field inherit_env? boolean Inherit mudmud's environment before applying env. Defaults to true.
 ---@field stdin? string Binary-safe standard input, limited to 8 MiB.
 ---@field timeout? number Total runtime in seconds, greater than 0 and at most 3600. Defaults to 30.
 ---@field max_output_bytes? integer Combined stdout/stderr limit from 1 byte through 32 MiB. Defaults to 4 MiB.
@@ -222,6 +278,7 @@ function MudmudProcess.run(options, callback) end
 ---@field wrap? boolean Whether text wraps. Defaults to the main-terminal setting for main and true otherwise.
 ---@field scroll_x? boolean Whether horizontal overflow scrolls instead of clipping. Defaults to true.
 ---@field scroll_y? boolean Whether vertical overflow scrolls instead of clipping. Defaults to true.
+---@field timestamps? boolean Set to false to hide the timestamp gutter in this pane. True or omitted follows the app's clock toggle.
 ---@field scrollback_lines? integer Positive per-buffer scrollback limit.
 
 ---@class MudmudTerminalSplit : MudmudTerminalLayoutNodePresentation
@@ -391,6 +448,7 @@ function MudmudSequencePath:send(text) end
 function MudmudSequencePath:echo(text) end
 
 ---Emit an event when this step is reached.
+---Payload conversion has a 128-level nesting limit; excessively deep tables raise an error.
 ---@param name string
 ---@param payload? table<string, any>
 function MudmudSequencePath:emit(name, payload) end
@@ -430,9 +488,15 @@ function MudmudSequencePath:input_until(options) end
 ---@param options MudmudSendUntilOptions
 function MudmudSequencePath:send_until(options) end
 
+---Run a group of steps once when its predicate is true at execution time.
+---@param predicate fun(): boolean
+---@param builder fun(branch: MudmudSequencePath)
+---@overload fun(self: MudmudSequencePath, label: string, predicate: (fun(): boolean), builder: fun(branch: MudmudSequencePath))
+function MudmudSequencePath:when(predicate, builder) end
+
 ---Repeat a group of steps until its controller completes it.
 ---@param builder fun(attempt: MudmudSequencePath, retry: MudmudRetryControl)
----@overload fun(label: string, builder: fun(attempt: MudmudSequencePath, retry: MudmudRetryControl))
+---@overload fun(self: MudmudSequencePath, label: string, builder: fun(attempt: MudmudSequencePath, retry: MudmudRetryControl))
 function MudmudSequencePath:retry(builder) end
 
 ---@alias MudmudSequenceState
@@ -455,6 +519,7 @@ function MudmudSequencePath:retry(builder) end
 ---| "race"
 ---| "input_until"
 ---| "send_until"
+---| "when"
 ---| "retry"
 
 ---@class MudmudSequenceStatus
@@ -580,6 +645,7 @@ function echoln(value) end
 function display(...) end
 
 ---Emit an event in the current connection's automation runtime.
+---Payload conversion has a 128-level nesting limit; excessively deep tables raise an error.
 ---@param name string
 ---@param payload? table<string, any>
 function emit(name, payload) end
@@ -607,6 +673,10 @@ raw_line = ""
 ---Captures for the current line match. Sequencer callbacks should prefer their typed argument.
 ---@type MudmudMatches
 matches = {}
+
+---Edits to the server line matched by the current trigger.
+---@type MudmudLineEdit
+edit = {}
 
 ---The current event. Event and sequencer callbacks should prefer their typed argument when present.
 ---@type MudmudEvent
