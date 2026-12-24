@@ -21,7 +21,7 @@ local definitions = {
     { name = "scankw", kind = "string", usage = "<text|unset>", description = "Keyword to search for when scanning" },
     { name = "notifytells", kind = "boolean", usage = "<on|off>", description = "Send notifications for incoming tells" },
     { name = "notifyyells", kind = "boolean", usage = "<on|off>", description = "Send notifications for yells" },
-    { name = "ntfyurl", kind = "string", usage = "<text|unset>", description = "ntfy.sh topic URL for chat notifications" },
+    { name = "ntfyurl", kind = "string", usage = "<text|unset>", description = "ntfy.sh topic URL for notifications" },
     { name = "autoloot", kind = "boolean", usage = "<on|off>", description = "Auto-loot configured search, dig, and corpse items" },
     { name = "eqstrip", kind = "boolean", usage = "<on|off>", description = "Strip equipment before it breaks" },
     { name = "eqstripthresh", kind = "number", usage = "<number>", description = "Strip equipment below this AC", integer = true, minimum = 1 },

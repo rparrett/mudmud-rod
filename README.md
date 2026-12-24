@@ -86,15 +86,18 @@ For example, use `set foodkw rabbit` and `set drinkkw waterskin` with items that
 match those keywords. Use `set foodkw unset` or `set drinkkw unset` to turn either
 trigger off.
 
-Chat notifications are delivered by posting plain text to an
-[ntfy.sh](https://ntfy.sh/) topic URL. Configure the topic before enabling either notification
-type:
+Notifications are delivered as plain text to an [ntfy.sh](https://ntfy.sh/) topic URL.
+Configure the topic with `set ntfyurl`. To receive chat notifications, enable tells, yells, or both.
 
 ```text
 set ntfyurl https://ntfy.sh/your-private-topic
 set notifytells on
 set notifyyells on
 ```
+
+Other automations can call `rod.notify("Restocking complete")` to send a message to the same
+topic. The helper prefixes the message with the current profile name. It uses the topic URL
+independently of the chat switches and skips sending if the URL is unset.
 
 The `autoloot` setting can be toggled with `set autoloot on` and `set autoloot off`. Configure
 `rod.auto_loot` in profile Lua using the exact item names shown in search, dig, and corpse output.
